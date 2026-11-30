@@ -58,6 +58,54 @@
     "variant_button_border_width": 1,
     "variant_button_radius": 0,
     "variant_button_width": "equal-width-buttons",
+    "sections": {
+      "sf-header": {
+        "type": "sf-header",
+        "settings": {
+          "wordmark_text": "MAD STUDIOS",
+          "home_link": "",
+          "line_1": "Red Dot Miami",
+          "line_2": "Art Basel Week · Booth [#]"
+        }
+      },
+      "sf-series-grid": {
+        "type": "sf-series-grid",
+        "settings": {
+          "heading_piece": "Explore the rest of the series",
+          "heading_series": "The works"
+        }
+      },
+      "sf-event": {
+        "type": "sf-event",
+        "settings": {
+          "pill": "Private event · First access",
+          "heading": "Be first in the room.",
+          "text": "<p>This private event will be an intimate live painting session with Melissa. She will create a new piece in real time as the music plays live in the room. Get first access to the event tickets before they're open to the public. [Space is limited]</p>",
+          "fact_1": "Date TBA",
+          "fact_2": "Miami, FL",
+          "fact_3": "",
+          "consent_text": "Yes, email me the private event details and MAD Studios news. Unsubscribe anytime.",
+          "button_text": "Get first access",
+          "fine_print": "Joining the list does not reserve or purchase a ticket. Date, details and pricing will be emailed first to this list.",
+          "list_tag": "sf-event",
+          "thanks_heading": "You're on the list!",
+          "thanks_text": "We'll email you the details for first access before tickets are open to the public. Joining the list does not reserve a ticket.",
+          "thanks_button": "See the series"
+        }
+      },
+      "sf-footer": {
+        "type": "sf-footer",
+        "settings": {
+          "wordmark_text": "MAD STUDIOS",
+          "bio": "<p>Melissa Quintero is a Colombian contemporary artist in Miami. Trained as an architect, she works in acrylic and concrete, structure and color, to explore love, grief, faith and growth.</p>",
+          "store_link_text": "madstudios.me",
+          "instagram_url": "https://www.instagram.com/madstudios.me/",
+          "contact_page": "",
+          "accessibility_page": "",
+          "legal": "Song titles and artist names are referenced as the inspiration for original artworks. No affiliation with or endorsement by any artist, label, Spotify or Apple is implied. Spotify and Apple Music are trademarks of their respective owners."
+        }
+      }
+    },
     "content_for_index": [],
     "color_schemes": {
       "scheme-1": {
