@@ -2,22 +2,52 @@
   MAD Studios series landing pages: signup form.
   - Validates email and consent with plain-language messages.
   - Adds the chosen-piece tag to the Shopify customer tags before submit.
-  - Moves focus to the thank-you message after a successful signup.
-  No third-party code. Nothing is stored in the browser.
+  - Shows the thank-you message after a signup, including the two cases where
+    Shopify reloads the page without confirming it: an email that is already
+    on the list, and a return from Shopify's spam check.
+  No third-party code. The only thing kept in the browser is a yes/no flag
+  for this tab (no name or email), and it is removed once the thank-you shows.
 */
 (function () {
   'use strict';
 
+  var FLAG = 'sf-signup-sent';
   var form = document.getElementById('sf-signup');
-
   var thanks = document.querySelector('[data-sf-thanks]');
-  if (thanks) {
+  var fields = document.querySelector('[data-sf-fields]');
+  var hasErrors = !!document.querySelector('.sf-form__errors');
+
+  function readFlag() {
+    try { return window.sessionStorage.getItem(FLAG) === '1'; } catch (e) { return false; }
+  }
+  function writeFlag(on) {
+    try {
+      if (on) { window.sessionStorage.setItem(FLAG, '1'); } else { window.sessionStorage.removeItem(FLAG); }
+    } catch (e) { /* storage blocked: Shopify's own confirmation still works */ }
+  }
+
+  function showThanks() {
+    if (!thanks) return;
+    if (fields) fields.hidden = true;
+    thanks.hidden = false;
     var section = document.getElementById('sf-event');
     if (section) section.scrollIntoView({ block: 'start' });
     thanks.focus({ preventScroll: true });
   }
 
-  if (!form) return;
+  var query = window.location.search || '';
+  var confirmedByShopify = thanks && !thanks.hidden;
+  var cameBackFromForm = query.indexOf('customer_posted=true') !== -1 ||
+    query.indexOf('form_type=customer') !== -1 || readFlag();
+
+  if (confirmedByShopify || (cameBackFromForm && !hasErrors)) {
+    writeFlag(false);
+    showThanks();
+    return;
+  }
+  writeFlag(false);
+
+  if (!form || !fields) return;
   var tagsInput = form.querySelector('[data-sf-tags]');
   if (!tagsInput) return;
 
@@ -62,5 +92,6 @@
     var tags = [tagsInput.getAttribute('data-sf-base')];
     if (fav && fav.value) tags.push('resonated-' + cleanTag(fav.value));
     tagsInput.value = tags.join(', ');
+    writeFlag(true);
   });
 })();
