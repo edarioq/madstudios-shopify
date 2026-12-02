@@ -54,9 +54,9 @@
 
         <div class="sf-row2">
           <div class="sf-field">
-            <label for="sf-first">First name</label>
-            <input id="sf-first" type="text" name="contact[first_name]" autocomplete="given-name" placeholder="First">
-          </div>
+            <label for="sf-first">First name <span>(required)</span></label>
+            <input id="sf-first" type="text" name="contact[first_name]" autocomplete="given-name" placeholder="First" required aria-describedby="sf-first-error">
+            <span class="sf-error" id="sf-first-error" aria-live="polite"></span>          </div>
           <div class="sf-field">
             <label for="sf-last">Last name</label>
             <input id="sf-last" type="text" name="contact[last_name]" autocomplete="family-name" placeholder="Last">
