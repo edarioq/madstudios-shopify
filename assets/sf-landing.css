@@ -118,6 +118,8 @@ a.sf-series-link:hover { text-decoration: underline; }
 
 .sf-form, .sf-thanks { background: var(--sf-ground); color: var(--sf-ink); padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .sf-thanks { padding: 0; }
+.sf-form__fields { display: contents; }
+.sf-form [hidden] { display: none !important; }
 .sf-thanks__title { margin: 0; font-family: var(--sf-display); font-weight: 800; font-size: 24px; }
 .sf-thanks p { margin: 0; font-size: 15px; line-height: 1.6; }
 .sf-form__errors { color: var(--sf-error); font-size: 14px; font-weight: 600; }
