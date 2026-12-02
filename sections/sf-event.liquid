@@ -33,13 +33,19 @@
     </div>
 
     {%- form 'customer', id: 'sf-signup', class: 'sf-form' -%}
-      {%- if form.posted_successfully? -%}
-        <div class="sf-thanks" tabindex="-1" data-sf-thanks>
-          <h3 class="sf-thanks__title">{{ section.settings.thanks_heading | escape }}</h3>
-          <p>{{ section.settings.thanks_text | escape }}</p>
-          <a class="sf-btn sf-btn--dark" href="#sf-series-grid">{{ section.settings.thanks_button | escape }}</a>
-        </div>
-      {%- else -%}
+      {%- comment -%}
+        The thank-you message is always in the page but hidden. It shows when
+        Shopify confirms the signup, and assets/sf-landing.js also shows it
+        when Shopify reloads without confirming (an email already on the list,
+        or a return from the spam check).
+      {%- endcomment -%}
+      <div class="sf-thanks" tabindex="-1" data-sf-thanks{% unless form.posted_successfully? %} hidden{% endunless %}>
+        <h3 class="sf-thanks__title">{{ section.settings.thanks_heading | escape }}</h3>
+        <p>{{ section.settings.thanks_text | escape }}</p>
+        <a class="sf-btn sf-btn--dark" href="#sf-series-grid">{{ section.settings.thanks_button | escape }}</a>
+      </div>
+      {%- unless form.posted_successfully? -%}
+      <div class="sf-form__fields" data-sf-fields>
         {%- if form.errors -%}
           <div class="sf-form__errors" role="alert">{{ form.errors | default_errors }}</div>
         {%- endif -%}
@@ -95,7 +101,8 @@
         {%- if section.settings.fine_print != blank -%}
           <p class="sf-fine">{{ section.settings.fine_print | escape }}</p>
         {%- endif -%}
-      {%- endif -%}
+      </div>
+      {%- endunless -%}
     {%- endform -%}
   </div>
 </section>
@@ -126,19 +133,18 @@
       "type": "text",
       "id": "fact_1",
       "label": "Detail 1",
-      "default": "[Date TBA]"
+      "default": "Date TBA"
     },
     {
       "type": "text",
       "id": "fact_2",
       "label": "Detail 2",
-      "default": "[Venue], Miami"
+      "default": "Miami, FL"
     },
     {
       "type": "text",
       "id": "fact_3",
-      "label": "Detail 3",
-      "default": "[Seat count — confirm]"
+      "label": "Detail 3"
     },
     {
       "type": "header",
