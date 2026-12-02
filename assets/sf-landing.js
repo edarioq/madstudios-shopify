@@ -53,6 +53,8 @@
 
   form.noValidate = true;
 
+  var first = form.querySelector('#sf-first');
+  var firstError = form.querySelector('#sf-first-error');
   var email = form.querySelector('#sf-email');
   var consent = form.querySelector('#sf-consent');
   var emailError = form.querySelector('#sf-email-error');
@@ -70,10 +72,16 @@
   }
 
   form.addEventListener('submit', function (event) {
+    var firstValue = first ? first.value.trim() : 'n/a';
+    var firstOk = firstValue.length > 0;
     var emailValue = email ? email.value.trim() : '';
     var emailOk = emailPattern.test(emailValue);
     var consentOk = consent ? consent.checked : true;
 
+    if (first) first.setAttribute('aria-invalid', String(!firstOk));
+    if (firstError) {
+      firstError.textContent = firstOk ? '' : 'Enter your first name.';
+    }
     if (email) email.setAttribute('aria-invalid', String(!emailOk));
     if (emailError) {
       emailError.textContent = emailOk ? '' : (emailValue ? 'Enter a full email address, like name@email.com.' : 'Enter your email so we can send the invite.');
@@ -83,9 +91,9 @@
       consentError.textContent = consentOk ? '' : 'Check the box so we have your permission to email you.';
     }
 
-    if (!emailOk || !consentOk) {
+    if (!firstOk || !emailOk || !consentOk) {
       event.preventDefault();
-      (emailOk ? consent : email).focus();
+      (!firstOk ? first : (!emailOk ? email : consent)).focus();
       return;
     }
 
